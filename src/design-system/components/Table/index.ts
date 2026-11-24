@@ -1,0 +1,15 @@
+export {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableGroupRow,
+  TableToolbar,
+  TableEmpty,
+  type TableHeadProps,
+  type TableGroupRowProps,
+  type TableEmptyProps,
+} from "./Table";

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens — derivados de ./references (panel de mantenimiento con agentes IA).
+ * Personalidad: calmado y técnico · suave y redondeado · IA como colaborador.
+ *
+ * Contrastes verificados (WCAG 2.x), pares texto/fondo:
+ *   foreground       #1B1535 / surface     #FFFFFF  → 16.9:1  (AAA)
+ *   muted-foreground #6B6788 / surface     #FFFFFF  →  5.4:1  (AA)
+ *   muted-foreground #6B6788 / background  #F4F2FC  →  4.8:1  (AA)
+ *   primary-foreground #FFF  / primary     #6D4ED6  →  5.7:1  (AA)
+ *   primary-subtle-fg #4A2FA0 / primary-subtle #EDE9FB → 8.4:1 (AAA)
+ *   destructive-foreground #FFF / destructive #DC2626 → 4.8:1 (AA)
+ *   success-foreground #15803D / success-subtle #DCFCE7 → 4.6:1 (AA)
+ *   warning-foreground #8A5000 / warning-subtle #FEF3C7 → 5.9:1 (AA)
+ *   error-foreground #B91C1C / error-subtle #FDE8E8 → 5.6:1 (AA)
+ *   input-border #8C87A8 / surface → 3.4:1 (AA no-texto, WCAG 1.4.11)
+ *
+ * Series de gráficas (validate_palette.js, modo claro, superficie #FFF, 2 series):
+ *   chart-1 #6D4ED6 ↔ chart-2 #9C85E6 → ΔE 15.6 (visión normal) / 14.5 (protan) · contraste ≥ 3:1 ✔
+ *
+ * `placeholder` (#8A86A6) es la única excepción deliberada: solo para placeholders.
+ */
+
+@theme {
+  /* ───────── Color: reset de la paleta por defecto ───────── */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Superficies */
+  --color-background: #f4f2fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f7fd;
+  --color-overlay: rgb(20 16 46 / 0.45);
+
+  /* Texto */
+  --color-foreground: #1b1535;
+  --color-muted-foreground: #6b6788;
+  --color-placeholder: #8a86a6;
+
+  /* Bordes */
+  --color-border: #e6e2f3;
+  --color-input-border: #8c87a8;
+
+  /* Primario (violeta) */
+  --color-primary: #6d4ed6;
+  --color-primary-hover: #5b3fc4;
+  --color-primary-active: #4a2fa0;
+  --color-primary-foreground: #ffffff;
+  --color-primary-subtle: #ede9fb;
+  --color-primary-subtle-hover: #e4defa;
+  --color-primary-subtle-foreground: #4a2fa0;
+  --color-primary-link: #5b3fc4;
+
+  /* Secundario / "ink": selección activa (tabs, chips) */
+  --color-ink: #14102e;
+  --color-ink-hover: #2a2352;
+  --color-ink-foreground: #ffffff;
+
+  /* Sidebar / banner del agente (índigo profundo) */
+  --color-indigo-deep: #2e1f6b;
+  --color-indigo-mid: #4a2fa0;
+
+  /* Series de gráficas: mismo tono, dos pasos de luminosidad. Orden fijo: nunca se reasignan por ranking. */
+  --color-chart-1: #6d4ed6;
+  --color-chart-2: #9c85e6;
+
+  /* Estados semánticos */
+  --color-success: #16a34a;
+  --color-success-subtle: #dcfce7;
+  --color-success-foreground: #15803d;
+
+  --color-warning: #e8a317;
+  --color-warning-subtle: #fef3c7;
+  --color-warning-foreground: #8a5000;
+
+  --color-error: #dc2626;
+  --color-error-subtle: #fde8e8;
+  --color-error-foreground: #b91c1c;
+
+  --color-destructive: #dc2626;
+  --color-destructive-hover: #b91c1c;
+  --color-destructive-active: #991b1b;
+  --color-destructive-foreground: #ffffff;
+
+  /* ───────── Tipografía ───────── */
+  --font-sans:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Escala densa (UI de datos). Sobrescribe los valores por defecto de Tailwind. */
+  --text-2xs: 0.625rem; /* 10 · eyebrow */
+  --text-2xs--line-height: 0.875rem;
+  --text-xs: 0.6875rem; /* 11 · meta, captions */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.75rem; /* 12 · labels, cuerpo compacto */
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.8125rem; /* 13 · cuerpo, celdas */
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1.125rem; /* 18 · título de modal */
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.625rem; /* 26 · título de página */
+  --text-xl--line-height: 2rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --tracking-tight: -0.02em; /* títulos grandes */
+  --tracking-eyebrow: 0.08em; /* MAYÚSCULAS pequeñas */
+
+  /* ───────── Espaciado (base 4px; Tailwind usa --spacing × n) ───────── */
+  --spacing: 0.25rem;
+
+  /* ───────── Radios ───────── */
+  --radius-sm: 0.5rem; /* 8 */
+  --radius-md: 0.75rem; /* 12 · inputs */
+  --radius-lg: 1rem; /* 16 · cards */
+  --radius-xl: 1.5rem; /* 24 · modales */
+  --radius-full: 9999px; /* botones, chips, badges */
+
+  /* ───────── Sombras (violáceas, muy difusas) ───────── */
+  --shadow-xs: 0 1px 2px rgb(46 31 107 / 0.06);
+  --shadow-card: 0 1px 2px rgb(46 31 107 / 0.04), 0 8px 24px rgb(46 31 107 / 0.05);
+  --shadow-pop: 0 2px 4px rgb(46 31 107 / 0.06), 0 24px 64px rgb(46 31 107 / 0.18);
+  --shadow-raised: 0 1px 3px rgb(46 31 107 / 0.12), 0 1px 2px rgb(46 31 107 / 0.06);
+
+  /* ───────── Breakpoints ───────── */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  /* ───────── Motion ───────── */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Progress indeterminado: la barra (40% de ancho) cruza la pista. */
+  --animate-progress-indeterminate: progress-indeterminate 1.4s var(--ease-out-soft) infinite;
+  @keyframes progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  /* Cifras tabulares en tablas y KPIs */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Anillo de foco global: 2px violeta + halo suave */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
