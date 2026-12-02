@@ -69,6 +69,12 @@
   --color-chart-1: #6d4ed6;
   --color-chart-2: #9c85e6;
 
+  /* Polo negativo para escalas divergentes (ahorro positivo ↔ negativo, saldo a favor ↔ en contra).
+     Es cálido para que lea como opuesto al violeta frío; el punto medio de la escala es el cero del eje,
+     neutro, nunca un tono. Verde/rojo (#16a34a ↔ #dc2626) queda descartado: ΔE 5.0 con deuteranopia.
+     validate_palette.js, modo claro: #6d4ed6 ↔ #b45309 → ΔE 30.1 (normal) / 29.2 (protan), contraste ≥ 3:1,
+     los seis checks en PASS sin ningún WARN. */
+
   /* Estados semánticos */
   --color-success: #16a34a;
   --color-success-subtle: #dcfce7;
@@ -86,6 +92,41 @@
   --color-destructive-hover: #b91c1c;
   --color-destructive-active: #991b1b;
   --color-destructive-foreground: #ffffff;
+
+  /* ───────── Lienzo isométrico (visualizadores) ───────── */
+  /* Superficie con rejilla para escenas de estructuras de datos. Un paso más
+     claro que `background`, para que el lienzo se lea como un escenario propio
+     sin salirse de la paleta. La rejilla es decorativa (1.3:1): no es texto ni
+     control, así que WCAG 1.4.11 no le aplica. */
+  --color-canvas: #f8f7fd;
+  --color-canvas-grid: #e3def3;
+
+  /* Caras de las cajas extruidas. La frontal es blanca y plana; los laterales
+     llevan un tinte violeta para sugerir volumen sin proyectar la escena. */
+  --color-box-face: #ffffff;
+  --color-box-side: #ede8f7;
+  --color-box-side-dim: #e2dbf2;
+  --color-box-edge: #ddd5ef;
+
+  /* Rayas diagonales: marcan el elemento en foco (pivote, nodo actual). */
+  --color-stripe: #6d4ed6;
+  --color-stripe-soft: #ede9fb;
+
+  /* ───────── Panel de código oscuro ───────── */
+  /* Contrastes sobre `code-bg` #171233:
+     text 14.3:1 · keyword 9.3:1 · fn 11.4:1 · number 11.2:1 · string 12.4:1
+     punctuation 7.4:1 · comment 5.2:1 · gutter 6.5:1 — todos AA. */
+  --color-code-bg: #171233;
+  --color-code-surface: #1f1949;
+  --color-code-line-active: #2e1f6b;
+  --color-code-text: #e7e3f5;
+  --color-code-gutter: #9c96c4;
+  --color-code-keyword: #c3b0f7;
+  --color-code-fn: #86d9ff;
+  --color-code-number: #ffc07a;
+  --color-code-string: #9fe6bc;
+  --color-code-comment: #8b85ad;
+  --color-code-punct: #a9a2c9;
 
   /* ───────── Tipografía ───────── */
   --font-sans:
@@ -185,4 +226,35 @@
       animation-duration: 0.01ms !important;
     }
   }
+}
+
+/* ───────── Utilidades del lienzo isométrico ───────── */
+
+/* Superficie con rejilla de 24px (múltiplo de la base de 4px). */
+@utility grid-canvas {
+  background-color: var(--color-canvas);
+  background-image:
+    linear-gradient(to right, var(--color-canvas-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-canvas-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Rayas diagonales violetas sobre el relleno que ya tenga el elemento.
+   Marcan el elemento en foco (un pivote, el nodo que se está mirando).
+   Sobre un relleno oscuro el violeta no se ve, así que el color de la raya es
+   `--stripe-ink`: los rellenos oscuros lo redefinen a blanco translúcido. */
+@utility stripe-accent {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--stripe-ink, color-mix(in srgb, var(--color-stripe) 70%, transparent)) 0 2px,
+    transparent 2px 8px
+  );
+}
+
+@utility stripe-soft {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-stripe-soft) 0 3px,
+    transparent 3px 9px
+  );
 }

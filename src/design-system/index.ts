@@ -23,3 +23,8 @@ export * from "./components/Pagination";
 export * from "./components/Popover";
 export * from "./components/Sidebar";
 export * from "./components/Stepper";
+export * from "./components/GridCanvas";
+export * from "./components/IsoBox";
+export * from "./components/CodeBlock";
+export * from "./components/PlaybackControls";
+export * from "./components/Scrubber";
