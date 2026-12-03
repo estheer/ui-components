@@ -26,5 +26,6 @@ export * from "./components/Stepper";
 export * from "./components/GridCanvas";
 export * from "./components/IsoBox";
 export * from "./components/CodeBlock";
+export * from "./components/CodeEditor";
 export * from "./components/PlaybackControls";
 export * from "./components/Scrubber";

@@ -9,6 +9,8 @@ const TOKEN_CLASS: Record<CodeToken["kind"], string> = {
   number: "text-code-number",
   string: "text-code-string",
   comment: "text-code-comment italic",
+  preprocessor: "text-code-fn",
+  type: "text-code-type",
   punct: "text-code-punct",
   text: "text-code-text",
 };
@@ -31,8 +33,14 @@ export interface CodeBlockProps extends Omit<React.HTMLAttributes<HTMLDivElement
    * tiene scroll propio; por defecto está activado.
    */
   followHighlight?: boolean;
-  /** Tokenizador propio, para otro dialecto. */
+  /** Tokenizador propio por líneas, para otro dialecto. */
   tokenize?: (line: string) => CodeToken[];
+  /**
+   * Tokenizador de todas las líneas a la vez. Tiene preferencia sobre
+   * `tokenize`, y es el que hace falta cuando algo abarca varias líneas, como
+   * los comentarios de bloque de C.
+   */
+  tokenizeAll?: (lines: readonly string[]) => CodeToken[][];
   /** Nombre accesible del bloque. */
   label?: string;
 }
@@ -60,6 +68,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
       hideLineNumbers = false,
       followHighlight = true,
       tokenize = tokenizePseudocode,
+      tokenizeAll,
       label = "Pseudocode",
       ...props
     },
@@ -69,6 +78,12 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
       if (highlight === undefined) return new Set<number>();
       return new Set(typeof highlight === "number" ? [highlight] : highlight);
     }, [highlight]);
+
+    // Se calcula una vez por cambio de contenido, no por línea en cada render.
+    const tokenized = React.useMemo(
+      () => (tokenizeAll ? tokenizeAll(lines) : lines.map((line) => tokenize(line))),
+      [lines, tokenize, tokenizeAll],
+    );
 
     const scrollRef = React.useRef<HTMLOListElement>(null);
     const activeRef = React.useRef<HTMLLIElement>(null);
@@ -132,7 +147,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                 <code className="whitespace-pre">
                   {/* Una línea vacía seguiría ocupando alto gracias a la ​. */}
                   {line.length === 0 ? "​" : null}
-                  {tokenize(line).map((t, k) => (
+                  {(tokenized[i] ?? []).map((t, k) => (
                     <span key={k} className={TOKEN_CLASS[t.kind]}>
                       {t.value}
                     </span>

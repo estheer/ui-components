@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { ChevronsUpDown } from "lucide-react";
+import { ChevronRight, ChevronsUpDown } from "lucide-react";
 import { cn } from "../../lib/cn";
 
 /**
@@ -88,10 +88,48 @@ SidebarWorkspace.displayName = "SidebarWorkspace";
 export interface SidebarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Etiqueta de la sección ("Workspace", "Configure"). Sin ella, el grupo no se anuncia. */
   label?: string;
+  /**
+   * La etiqueta se vuelve un botón que pliega el grupo.
+   *
+   * Apagado por defecto: un menú de dos o tres secciones se lee entero de un
+   * vistazo y plegarlo sólo añade clics. Se enciende cuando hay tantas
+   * secciones que la lista deja de caber, que es cuando plegar ayuda.
+   *
+   * Requiere `label`: sin etiqueta no hay nada que pulsar.
+   */
+  collapsible?: boolean;
+  /** Estado inicial cuando el grupo se gobierna solo. */
+  defaultOpen?: boolean;
+  /** Estado, si lo lleva quien lo usa. Con esto, `defaultOpen` se ignora. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function SidebarGroup({ className, label, children, ...props }: SidebarGroupProps) {
+export function SidebarGroup({
+  className,
+  label,
+  collapsible = false,
+  defaultOpen = true,
+  open,
+  onOpenChange,
+  children,
+  ...props
+}: SidebarGroupProps) {
   const labelId = React.useId();
+  const listId = React.useId();
+
+  const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
+  const expanded = open ?? uncontrolled;
+
+  const toggle = () => {
+    const next = !expanded;
+    if (open === undefined) setUncontrolled(next);
+    onOpenChange?.(next);
+  };
+
+  const labelClass =
+    "px-3 pb-1 text-2xs font-medium tracking-eyebrow text-white/70 uppercase";
+
   return (
     <div
       role="group"
@@ -99,12 +137,40 @@ export function SidebarGroup({ className, label, children, ...props }: SidebarGr
       className={cn("flex flex-col gap-1", className)}
       {...props}
     >
-      {label && (
-        <p id={labelId} className="px-3 pb-1 text-2xs font-medium tracking-eyebrow text-white/70 uppercase">
-          {label}
-        </p>
+      {label &&
+        (collapsible ? (
+          <button
+            id={labelId}
+            type="button"
+            onClick={toggle}
+            aria-expanded={expanded}
+            aria-controls={listId}
+            className={cn(
+              labelClass,
+              "flex w-full items-center gap-1.5 rounded-md py-1 text-left transition-colors",
+              "hover:bg-white/10 hover:text-white",
+              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white",
+            )}
+          >
+            <ChevronRight
+              aria-hidden="true"
+              className={cn("size-3 shrink-0 transition-transform", expanded && "rotate-90")}
+            />
+            <span className="min-w-0 flex-1 truncate">{label}</span>
+          </button>
+        ) : (
+          <p id={labelId} className={labelClass}>
+            {label}
+          </p>
+        ))}
+
+      {/* Plegado se desmonta en vez de ocultarse: así sus enlaces salen del
+          orden de tabulación y un lector de pantalla no los recorre. */}
+      {(!collapsible || expanded) && (
+        <ul id={listId} className="flex flex-col gap-0.5">
+          {children}
+        </ul>
       )}
-      <ul className="flex flex-col gap-0.5">{children}</ul>
     </div>
   );
 }

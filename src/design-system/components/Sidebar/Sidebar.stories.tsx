@@ -124,3 +124,45 @@ export const AsLink: Story = {
     </Sidebar>
   ),
 };
+
+/**
+ * Grupos plegables, para un menú con más secciones de las que caben.
+ *
+ * Aquí es donde `collapsible` gana: un temario con ocho temas y cuarenta
+ * enlaces es un scroll interminable si está todo abierto. El grupo de la
+ * sección en la que estás se deja abierto y el resto plegado.
+ */
+export const CollapsibleGroups: Story = {
+  render: () => (
+    <Sidebar>
+      <SidebarHeader>
+        <SidebarWorkspace name="Northwind" description="Facilities" logo={logo} />
+      </SidebarHeader>
+
+      <SidebarContent aria-label="Course">
+        <SidebarGroup label="Arrays & search" collapsible defaultOpen>
+          <SidebarItem icon={<LayoutGrid />} active>
+            Linear search
+          </SidebarItem>
+          <SidebarItem icon={<LayoutGrid />}>Binary search</SidebarItem>
+          <SidebarItem icon={<LayoutGrid />}>Two pointers</SidebarItem>
+        </SidebarGroup>
+
+        <SidebarGroup label="Sorting" collapsible defaultOpen={false}>
+          <SidebarItem icon={<Wrench />}>Bubble sort</SidebarItem>
+          <SidebarItem icon={<Wrench />}>Quicksort</SidebarItem>
+        </SidebarGroup>
+
+        <SidebarGroup label="Graphs" collapsible defaultOpen={false}>
+          <SidebarItem icon={<Users />}>Breadth-first search</SidebarItem>
+          <SidebarItem icon={<Users />}>Dijkstra</SidebarItem>
+        </SidebarGroup>
+
+        {/* Sin `collapsible`: se comporta como siempre. */}
+        <SidebarGroup label="Configure">
+          <SidebarItem icon={<Building2 />}>Settings</SidebarItem>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  ),
+};

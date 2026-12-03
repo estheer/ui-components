@@ -1,6 +1,16 @@
 /** Un trozo de línea con su categoría de color. */
 export interface CodeToken {
-  kind: "keyword" | "op" | "fn" | "number" | "string" | "comment" | "punct" | "text";
+  kind:
+    | "keyword"
+    | "op"
+    | "fn"
+    | "number"
+    | "string"
+    | "comment"
+    | "preprocessor"
+    | "type"
+    | "punct"
+    | "text";
   value: string;
 }
 
@@ -25,6 +35,18 @@ const BUILTINS = new Set([
 const LITERALS = new Set(["true", "false", "null", "nil", "none", "infinity", "∞"]);
 
 /**
+ * Directivas del preprocesador de C.
+ *
+ * Importan porque `#` abre comentario en pseudocódigo pero es el preprocesador
+ * en C, y pintar `#include <stdio.h>` como comentario le enseña algo falso a
+ * quien está aprendiendo. Se distingue por la palabra que sigue al `#`.
+ */
+const DIRECTIVES = new Set([
+  "include", "define", "undef", "if", "ifdef", "ifndef", "else", "elif",
+  "endif", "pragma", "error", "warning", "line",
+]);
+
+/**
  * Tokeniza una línea de pseudocódigo en inglés.
  *
  * Es deliberadamente pequeño: el pseudocódigo que se enseña tiene una gramática
@@ -47,7 +69,16 @@ export function tokenizePseudocode(line: string): CodeToken[] {
   while (i < line.length) {
     const rest = line.slice(i);
 
-    // Comentario hasta el final de la línea.
+    // Directiva del preprocesador: `#` seguido de una directiva conocida.
+    const directive = /^#\s*([a-z]+)/.exec(rest);
+    if (directive && DIRECTIVES.has(directive[1]!)) {
+      // La línea entera, incluido el `<stdio.h>`, que no es una comparación.
+      push("preprocessor", rest);
+      break;
+    }
+
+    // Comentario hasta el final de la línea. El `#` sigue valiendo para
+    // pseudocódigo, donde sí es un comentario.
     const comment = /^(\/\/|#).*/.exec(rest);
     if (comment) {
       push("comment", comment[0]);

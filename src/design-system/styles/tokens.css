@@ -74,6 +74,7 @@
      neutro, nunca un tono. Verde/rojo (#16a34a ↔ #dc2626) queda descartado: ΔE 5.0 con deuteranopia.
      validate_palette.js, modo claro: #6d4ed6 ↔ #b45309 → ΔE 30.1 (normal) / 29.2 (protan), contraste ≥ 3:1,
      los seis checks en PASS sin ningún WARN. */
+  --color-chart-negative: #b45309;
 
   /* Estados semánticos */
   --color-success: #16a34a;
@@ -115,7 +116,7 @@
   /* ───────── Panel de código oscuro ───────── */
   /* Contrastes sobre `code-bg` #171233:
      text 14.3:1 · keyword 9.3:1 · fn 11.4:1 · number 11.2:1 · string 12.4:1
-     punctuation 7.4:1 · comment 5.2:1 · gutter 6.5:1 — todos AA. */
+     punctuation 7.4:1 · comment 5.2:1 · gutter 6.5:1 · type 11.5:1 — todos AA. */
   --color-code-bg: #171233;
   --color-code-surface: #1f1949;
   --color-code-line-active: #2e1f6b;
@@ -123,6 +124,7 @@
   --color-code-gutter: #9c96c4;
   --color-code-keyword: #c3b0f7;
   --color-code-fn: #86d9ff;
+  --color-code-type: #7ee0d3;
   --color-code-number: #ffc07a;
   --color-code-string: #9fe6bc;
   --color-code-comment: #8b85ad;
