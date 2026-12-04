@@ -76,6 +76,11 @@
      los seis checks en PASS sin ningún WARN. */
   --color-chart-negative: #b45309;
 
+  /* Medallas del podio. El texto sobre ellas es siempre `ink`: el blanco no llega a AA sobre el oro. */
+  --color-medal-gold: #f5b301;
+  --color-medal-silver: #c4cad6;
+  --color-medal-bronze: #d9965a;
+
   /* Estados semánticos */
   --color-success: #16a34a;
   --color-success-subtle: #dcfce7;
